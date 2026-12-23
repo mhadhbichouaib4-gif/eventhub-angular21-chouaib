@@ -1,1 +1,60 @@
-<p>event-details works!</p>
+<section class="details-page">
+  <a routerLink="/events" class="back-link">← Retour au catalogue</a>
+
+  @if (event(); as item) {
+    <article class="details-card">
+      <div class="details-media">
+        <img [src]="item.imageUrl" [alt]="item.title" class="details-image" />
+      </div>
+
+      <div class="details-content">
+        <div class="badges-row">
+          <span class="badge-category">{{ item.category | uppercase }}</span>
+          <span class="badge-price" [class.free]="item.price === 0">
+            @if (item.price === 0) {
+              Gratuit
+            } @else {
+              {{ item.price | currency:'EUR':'symbol':'1.0-2' }}
+            }
+          </span>
+        </div>
+
+        <h1 class="details-title">{{ item.title }}</h1>
+
+        <dl class="details-info">
+          <div class="info-item">
+            <dt>Date</dt>
+            <dd>{{ item.date | date:'dd MMMM yyyy' }}</dd>
+          </div>
+          <div class="info-item">
+            <dt>Lieu</dt>
+            <dd>{{ item.place }}</dd>
+          </div>
+          <div class="info-item">
+            <dt>Tarif</dt>
+            <dd>
+              @if (item.price === 0) {
+                Entrée libre (gratuit)
+              } @else {
+                {{ item.price | currency:'EUR':'symbol':'1.0-2' }}
+              }
+            </dd>
+          </div>
+        </dl>
+
+        <div class="details-description">
+          <h2>À propos de cet événement</h2>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </article>
+  } @else {
+    <div class="not-found-event">
+      <h1>Événement introuvable</h1>
+      <p>
+        L’identifiant demandé ne correspond à aucun événement enregistré dans EventHub.
+      </p>
+      <a routerLink="/events" class="btn-primary">Consulter les événements disponibles</a>
+    </div>
+  }
+</section>
