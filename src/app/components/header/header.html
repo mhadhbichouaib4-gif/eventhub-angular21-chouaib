@@ -1,0 +1,29 @@
+<header class="site-header">
+  <div class="header-container">
+    <a routerLink="/events" class="brand" aria-label="Accueil EventHub">
+      <span class="brand-badge" aria-hidden="true">EH</span>
+      <div class="brand-text">
+        <span class="brand-title">{{ appTitle }}</span>
+        <span class="brand-subtitle">Association étudiante</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a
+        routerLink="/events"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        Événements
+      </a>
+      <a
+        routerLink="/about"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        À propos
+      </a>
+    </nav>
+  </div>
+</header>
