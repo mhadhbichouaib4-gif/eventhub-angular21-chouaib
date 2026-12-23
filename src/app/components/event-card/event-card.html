@@ -1,1 +1,41 @@
-<p>event-card works!</p>
+<article class="event-card" [class.is-favorite]="isFavorite()">
+  <div class="card-media">
+    <img [src]="event().imageUrl" [alt]="event().title" class="card-image" />
+    <span class="category-badge">{{ event().category | uppercase }}</span>
+    <span class="price-badge" [class.free]="event().price === 0">
+      @if (event().price === 0) {
+        Gratuit
+      } @else {
+        {{ event().price | currency:'EUR':'symbol':'1.0-2' }}
+      }
+    </span>
+  </div>
+
+  <div class="card-body">
+    <h2 class="card-title">{{ event().title }}</h2>
+
+    <div class="card-meta">
+      <span class="meta-item">📅 {{ event().date | date:'dd/MM/yyyy' }}</span>
+      <span class="meta-item">📍 {{ event().place }}</span>
+    </div>
+
+    <div class="card-actions">
+      <button
+        type="button"
+        class="btn-favorite"
+        [class.active]="isFavorite()"
+        (click)="onToggleFavorite()"
+      >
+        @if (isFavorite()) {
+          ♥ Retirer des favoris
+        } @else {
+          ♡ Ajouter aux favoris
+        }
+      </button>
+
+      <a [routerLink]="['/events', event().id]" class="btn-details">
+        Voir les détails
+      </a>
+    </div>
+  </div>
+</article>

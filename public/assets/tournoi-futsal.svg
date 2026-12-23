@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Tournoi Futsal">
+  <defs>
+    <linearGradient id="bg-futsal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-futsal)"/>
+  <rect x="60" y="45" width="520" height="220" rx="16" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4"/>
+  <line x1="320" y1="45" x2="320" y2="265" stroke="rgba(255,255,255,0.28)" stroke-width="4"/>
+  <circle cx="320" cy="155" r="46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>
+  <circle cx="320" cy="155" r="22" fill="#ffffff" opacity="0.9"/>
+  <text x="320" y="315" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#ecfdf5">Tournoi Inter-Écoles Futsal</text>
+</svg>

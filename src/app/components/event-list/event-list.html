@@ -1,1 +1,66 @@
-<p>event-list works!</p>
+<section class="events-page">
+  <div class="page-intro">
+    <div>
+      <h1>Catalogue des événements</h1>
+      <p class="subtitle">
+        Découvrez les ateliers, conférences, rencontres et compétitions de l’association étudiante.
+      </p>
+    </div>
+
+    <div class="favorites-summary" aria-live="polite">
+      <span class="fav-pill">
+        ♥ Favoris : <strong>{{ favoritesCount() }}</strong>
+      </span>
+      @if (favoritesCount() > 0) {
+        <button type="button" class="btn-clear-fav" (click)="clearFavorites()">
+          Réinitialiser
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <div class="category-filters" role="group" aria-label="Filtrer par catégorie">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="selectedCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    <div class="search-box">
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        placeholder="Rechercher par titre ou lieu..."
+        aria-label="Rechercher un événement"
+        class="search-input"
+      />
+    </div>
+  </div>
+
+  <div class="events-grid">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [isFavorite]="isFavorite(event.id)"
+        (favoriteToggle)="toggleFavorite($event)"
+      />
+    } @empty {
+      <div class="empty-state">
+        <p class="empty-title">Aucun événement disponible</p>
+        <p class="empty-subtitle">
+          Aucun résultat ne correspond à votre filtre actuel.
+        </p>
+        <button type="button" class="btn-reset" (click)="resetFilters()">
+          Afficher tous les événements
+        </button>
+      </div>
+    }
+  </div>
+</section>

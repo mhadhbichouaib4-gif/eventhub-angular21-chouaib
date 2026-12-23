@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Foulée Solidaire du Campus">
+  <defs>
+    <linearGradient id="bg-run" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-run)"/>
+  <path d="M60 220 Q200 130 320 190 T580 140" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="320" cy="140" r="44" fill="#ffffff" opacity="0.22"/>
+  <text x="320" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#ffffff">5 KM</text>
+  <text x="320" y="305" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#f0fdfa">Foulée Solidaire du Campus</text>
+</svg>

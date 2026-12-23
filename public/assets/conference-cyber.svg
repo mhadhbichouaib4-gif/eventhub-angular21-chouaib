@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Conférence Cybersécurité">
+  <defs>
+    <linearGradient id="bg-sec" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-sec)"/>
+  <path d="M320 68 L410 104 V168 C410 218 370 250 320 268 C270 250 230 218 230 168 V104 Z" fill="rgba(255,255,255,0.14)" stroke="#38bdf8" stroke-width="5"/>
+  <rect x="292" y="146" width="56" height="44" rx="8" fill="#ffffff"/>
+  <path d="M304 146 V130 A16 16 0 0 1 336 130 V146" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <text x="320" y="315" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#e0f2fe">Conférence Cybersécurité Web</text>
+</svg>
