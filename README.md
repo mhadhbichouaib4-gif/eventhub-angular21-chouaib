@@ -52,21 +52,27 @@ Application web Angular 21 (architecture standalone) réalisée côté client po
 
 ## Scénarios de test vérifiés
 
-- Affichage initial du catalogue (7 événements répartis sur 4 catégories dont 3 gratuits).
-- Filtrage par catégorie (y compris la catégorie *Exposition* pour vérifier l’état `@empty`).
-- Ajout et retrait des favoris avec mise à jour du compteur et de l’état visuel des boutons.
-- Navigation vers `/events/:id` et gestion d’un identifiant inexistant (ex. `/events/999`).
-- Lien actif dans le menu (`routerLinkActive`) et page `NotFound` sur une URL inconnue.
-- Chargement différé (lazy loading) du chunk `about` observable dans l’onglet *Network* lors du premier accès à `/about`.
+- Affichage initial du catalogue (7 événements répartis sur 4 catégories dont 3 gratuits) après redirection automatique de `/` vers `/events`.
+- Filtrage par catégorie (y compris la catégorie *Exposition* pour vérifier l’état `@empty` « Aucun événement disponible ») et recherche textuelle.
+- Ajout et retrait des favoris avec mise à jour du compteur (`♥ Favoris`) et de l’état visuel des boutons.
+- Navigation vers `/events/:id` et gestion d’un identifiant inexistant (ex. `/events/999` → « Événement introuvable »).
+- Lien actif dans le menu (`routerLinkActive`) et page `NotFound` (`404`) sur une URL inconnue.
+- Chargement différé (lazy loading) du chunk `about` (`chunk-F2HJMOHC.js` en développement / `chunk-YNFGDA6J.js` en production) lors du premier accès à `/about`.
+- Tests unitaires Vitest : 7 fichiers de test, 12 tests passés (`ng test --watch=false`).
 
 ## Captures d’écran
 
-> Astuce : placer 2 à 4 captures d’écran dans un dossier `docs/screenshots/` (catalogue, fiche détail, onglet *Network* pour `/about`, vue mobile) et les référencer ci-dessous avant la remise finale :
+### 1. Catalogue, filtres et favoris (ordinateur)
+![Catalogue et filtres](docs/screenshots/01-catalogue.png)
 
-- Catalogue et filtres : `docs/screenshots/01-catalogue.png`
-- Page détail d’un événement : `docs/screenshots/02-details.png`
-- Lazy loading `/about` (onglet Network) : `docs/screenshots/03-lazy-loading.png`
-- Vue responsive mobile : `docs/screenshots/04-mobile.png`
+### 2. Page détail d’un événement (`/events/1`)
+![Page détail d’un événement](docs/screenshots/02-details.png)
+
+### 3. Page À propos chargée en lazy loading (`/about`)
+![Page À propos](docs/screenshots/03-about.png)
+
+### 4. Vue responsive mobile (`390×844`)
+![Vue responsive mobile](docs/screenshots/04-mobile.png)
 
 ## Publication Git
 
